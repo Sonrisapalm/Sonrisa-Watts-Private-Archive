@@ -99,7 +99,7 @@
             justify-content: center; align-items: center;
         }
 
-       .video-scroll-container {
+        .video-scroll-container {
             display: flex; 
             overflow-x: auto; 
             gap: 12px;
@@ -110,26 +110,19 @@
         }
         .video-scroll-container::-webkit-scrollbar { display: none; }
 
-      /* Base size for mobile devices */
-.mini-video-card {
-    flex: 0 0 140px; 
-    aspect-ratio: 9/16;
-    background: #000; 
-    border-radius: 10px; 
-    overflow: hidden;
-    scroll-snap-align: start;
-}
+        .mini-video-card {
+            flex: 0 0 100px; 
+            aspect-ratio: 9/16;
+            background: #000; 
+            border-radius: 10px; 
+            overflow: hidden;
+            scroll-snap-align: start;
+        }
 
-/* Larger size for laptops/desktops (1024px and up) */
-@media (min-width: 1024px) {
-    .mini-video-card {
-        flex: 0 0 180px;
-    }
-}
-        .featured-image {
-            grid-column: span 2;
-            z-index: 10;
-            position: relative;
+        @media (min-width: 1024px) {
+            .mini-video-card {
+                flex: 0 0 180px;
+            }
         }
 
         .group img {
@@ -158,61 +151,100 @@
         .arrow-left { left: -10px; }
         .arrow-right { right: -10px; }
 
-        /* Base size for mobile devices - adjusted to 100px for a smaller look */
-.mini-video-card {
-    flex: 0 0 100px; 
-    aspect-ratio: 9/16;
-    background: #000; 
-    border-radius: 10px; 
-    overflow: hidden;
-    scroll-snap-align: start;
-}
-
-/* Larger size for laptops/desktops (1024px and up) */
-@media (min-width: 1024px) {
-    .mini-video-card {
-        flex: 0 0 180px; /* This stays as it was */
-    }
-}
         /* Animated Luxurious Background */
-.luxury-bg {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: #000;
-    z-index: -1;
-    overflow: hidden;
-}
+        .luxury-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: -1;
+            overflow: hidden;
+        }
 
-.orb {
-    position: absolute;
-    width: 60vw; height: 60vw;
-    background: radial-gradient(circle, rgba(50, 50, 50, 0.3) 0%, transparent 70%);
-    filter: blur(80px);
-    border-radius: 50%;
-    animation: drift 20s infinite alternate ease-in-out;
-}
+        .orb {
+            position: absolute;
+            width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(50, 50, 50, 0.3) 0%, transparent 70%);
+            filter: blur(80px);
+            border-radius: 50%;
+            animation: drift 20s infinite alternate ease-in-out;
+        }
 
-.orb-2 {
-    background: radial-gradient(circle, rgba(30, 30, 30, 0.4) 0%, transparent 70%);
-    animation: drift-reverse 25s infinite alternate ease-in-out;
-}
+        .orb-2 {
+            background: radial-gradient(circle, rgba(30, 30, 30, 0.4) 0%, transparent 70%);
+            animation: drift-reverse 25s infinite alternate ease-in-out;
+        }
 
-@keyframes drift {
-    0% { transform: translate(-20%, -20%); }
-    100% { transform: translate(60%, 60%); }
-}
-@keyframes drift-reverse {
-    0% { transform: translate(60%, 60%); }
-    100% { transform: translate(-20%, -20%); }
-}
-        
+        @keyframes drift {
+            0% { transform: translate(-20%, -20%); }
+            100% { transform: translate(60%, 60%); }
+        }
+        @keyframes drift-reverse {
+            0% { transform: translate(60%, 60%); }
+            100% { transform: translate(-20%, -20%); }
+        }
+
+        /* Wave Glide Previews */
+        @keyframes waveGlideRight {
+            0%, 100% {
+                transform: translate3d(0px, 0px, 0);
+                border-color: rgba(255, 255, 255, 0.14);
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+            }
+            45% {
+                transform: translate3d(18px, -7px, 0);
+                border-color: rgba(255, 255, 255, 0.38);
+                box-shadow: -8px 18px 32px rgba(0, 0, 0, 0.7), 0 0 22px rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        .floating-section-card {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 26px;
+            transition: border-color 0.4s ease, background 0.4s ease;
+            overflow: hidden;
+        }
+
+        .floating-section-card:hover {
+            background: rgba(255, 255, 255, 0.045);
+            border-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .floating-mini-box {
+            flex: 0 0 135px;
+            height: 155px;
+            border-radius: 18px;
+            border: 1px dashed rgba(255, 255, 255, 0.22);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(12, 12, 12, 0.94) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+            animation: waveGlideRight 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+        }
+
+        @media (min-width: 1024px) {
+            .floating-mini-box {
+                flex: 0 0 155px;
+                height: 180px;
+            }
+        }
+
+        .floating-section-card:hover .floating-mini-box {
+            transform: translate3d(22px, -6px, 0);
+            border-color: rgba(255, 255, 255, 0.45);
+        }
     </style>
 </head>
 <body>
-   <div class="luxury-bg">
-    <div class="orb"></div>
-    <div class="orb orb-2"></div>
-</div>
+    <div class="luxury-bg">
+        <div class="orb"></div>
+        <div class="orb orb-2"></div>
+    </div>
     <div id="progress-bar"></div>
     <div id="custom-cursor"></div>
 
@@ -274,25 +306,20 @@
                     </div>
                 </div>
             </div>
-            
 
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts52.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card span-2 reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture5.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture6.jpg" alt="Sonrisa Watts"></div>
-            
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisa-wattsnew.jpg" alt="Sonrisa Watts"></div>
 
-
-
-          
             <div class="media-card reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
-    <div class="relative w-full overflow-hidden rounded-xl border border-zinc-800 bg-black flex items-center justify-center">
-        <img src="images/sonrisawatts_babypic123.jpg" 
-             alt="Sonrisa Watts, Baby Picture" 
-             class="w-full h-auto object-contain opacity-100 transition-transform duration-1000 ease-out group-hover:scale-105">
-    </div>
-</div>
+                <div class="relative w-full overflow-hidden rounded-xl border border-zinc-800 bg-black flex items-center justify-center">
+                    <img src="images/sonrisawatts_babypic123.jpg" 
+                         alt="Sonrisa Watts, Baby Picture" 
+                         class="w-full h-auto object-contain opacity-100 transition-transform duration-1000 ease-out group-hover:scale-105">
+                </div>
+            </div>
         
             <div class="media-card row-2 reveal" onclick="openZoom(this)"><video src="images/sonrisawatts.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
 
@@ -301,21 +328,16 @@
                     <img src="images/sonrisawatts_pictures.jpg" 
                          alt="Sonrisa Watts Baby Pics" 
                          class="w-full h-full object-cover opacity-100 transition-transform duration-1000 ease-out group-hover:scale-110">
-                    </div>
                 </div>
+            </div>
 
-
-
-                
-
-             <div class="media-card col-span-2 reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
-    <div class="relative w-full h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black">
-        <img src="images/sonrisawattsbabypicture_3.jpg" 
-             alt="Sonrisa Watts Baby Picture" 
-             class="w-full h-auto object-contain opacity-100 transition-transform duration-1000 ease-out group-hover:scale-110">
-    </div>
-</div>
-           
+            <div class="media-card col-span-2 reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
+                <div class="relative w-full h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black">
+                    <img src="images/sonrisawattsbabypicture_3.jpg" 
+                         alt="Sonrisa Watts Baby Picture" 
+                         class="w-full h-auto object-contain opacity-100 transition-transform duration-1000 ease-out group-hover:scale-110">
+                </div>
+            </div>
 
             <div class="video-feature-box reveal">
                 <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">Live Snapshots</span>
@@ -337,30 +359,24 @@
                 </div>
             </div>
 
-                <div class="media-card reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
-    <div class="relative w-full h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black flex items-center justify-center">
-        <img src="images/sonrisawatts_babypictures121.jpg" 
-             alt="Sonrisa Watts, Baby Picture" 
-             class="w-full h-auto object-contain opacity-100 transition-transform duration-1000 ease-out group-hover:scale-105">
-    </div>
-</div>
-
+            <div class="media-card reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
+                <div class="relative w-full h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black flex items-center justify-center">
+                    <img src="images/sonrisawatts_babypictures121.jpg" 
+                         alt="Sonrisa Watts, Baby Picture" 
+                         class="w-full h-auto object-contain opacity-100 transition-transform duration-1000 ease-out group-hover:scale-105">
+                </div>
+            </div>
 
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts0212.jpg" alt="Sonrisa Watts"></div>
-
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture_.jpg" alt="Sonrisa Watts"></div>
-            
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_25.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts10.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
             <div class="mini-video-card" onclick="openZoom(this)"><img src="images/sonrisawatts50.jpg" alt="Sonrisa Watts"></div>
-
-
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_yenny.jpg" alt="Sonrisa Watts"></div>
 
             <div class="media-card reveal relative z-[5]" onclick="openZoom(this)" style="transform: scale(1.15) !important; transform-origin: center; margin: 8px;">
-    <img src="images/sonrisawatts2310_face.jpg" alt="Sonrisa Watts" class="w-full h-auto object-contain rounded-xl">
-</div>
-
+                <img src="images/sonrisawatts2310_face.jpg" alt="Sonrisa Watts" class="w-full h-auto object-contain rounded-xl">
+            </div>
 
             <div class="video-feature-box reveal">
                 <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">Natural Hair Care</span>
@@ -372,7 +388,7 @@
                         <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/sonrisawatts_hair1919.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
                         <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/hair1.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
                         <div class="mini-video-card big-mini-card flex-shrink-0" onclick="openZoom(this)">
-                       <img src="images/Sonrisawatts_hair10.jpg" alt="Sonrisa Watts" class="w-full h-full object-contain rounded-xl">
+                            <img src="images/Sonrisawatts_hair10.jpg" alt="Sonrisa Watts" class="w-full h-full object-contain rounded-xl">
                         </div>                       
                         <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/Sonrisawattshair3.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
                         <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/sonrisawattshair.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
@@ -381,18 +397,15 @@
                 </div>
             </div>
 
-       
+            <!-- Sized up nicely, slightly toned down so it doesn't overpower the grid -->
+            <div class="media-card col-span-2 reveal group cursor-pointer relative z-[5]" onclick="openZoom(this)">
+                <div class="relative w-full max-h-[460px] overflow-hidden rounded-xl border border-zinc-800 bg-black flex items-center justify-center">
+                    <img src="https://sonrisawattsarchive.com/images/sonrisawatts_76.jpg" 
+                         alt="Sonrisa Watts" 
+                         class="w-full max-h-[460px] object-contain opacity-100 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                </div>
+            </div>
 
-      <div class="media-card col-span-2 reveal group cursor-pointer relative z-[5]" onclick="openZoom(this)">
-    <div class="relative w-full h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black flex items-center justify-center">
-        <img src="images/sonrisawatts_76.jpg" 
-             alt="Sonrisa Watts" 
-             class="w-full h-auto object-contain opacity-100 transition-transform duration-1000 ease-out group-hover:scale-105">
-    </div>
-</div>
-
-
-            
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture16.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_pictures202.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/Sonrisawattshair2.jpg" alt="Sonrisa Watts"></div>
@@ -400,354 +413,70 @@
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts75.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture22.jpg" alt="Sonrisa Watts"></div>
-<div class="media-card span-2 reveal" onclick="openZoom(this)" style="transform: scale(0.98);">
-    <img src="images/sonrisawatts20.jpg" alt="Sonrisa Watts">
-</div>
-             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts456.jpg" alt="Sonrisa Watts"></div>
 
-            
-             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/Sonrisawattspictures_1.png" alt="Sonrisa Watts"></div>
+            <div class="media-card span-2 reveal" onclick="openZoom(this)" style="transform: scale(0.98);">
+                <img src="images/sonrisawatts20.jpg" alt="Sonrisa Watts">
+            </div>
+
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts456.jpg" alt="Sonrisa Watts"></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/Sonrisawattspictures_1.png" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts123.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_pic10.jpg" alt="Sonrisa Watts"></div>
-            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/Sonrisawattspictures_2.jpg" alt="Sonrisa Watts"></div
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/Sonrisawattspictures_2.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture23.jpg" alt="Sonrisa Watts"></div>
 
-            
+            <div class="media-card row-2 reveal" onclick="openZoom(this)"><video src="images/sonrisawatts_vid14.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
 
-
- <div class="media-card row-2 reveal" onclick="openZoom(this)"><video src="images/sonrisawatts_vid14.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
-            
-
-            
-
-
-<div class="video-scroll-container flex gap-4 overflow-x-auto pb-4">
-            <!-- Card 1 -->
-            <div class="mini-video-card flex-shrink-0 !flex-[0_0_160px] lg:!flex-[0_0_260px] !aspect-[3/4]" onclick="openZoom(this)">
-                <img src="images/sonrisawattspicture_sonrisa.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl">
-            </div>
-            <!-- Card 2 -->
-           <div class="mini-video-card flex-shrink-0 !flex-[0_0_180px] lg:!flex-[0_0_260px] h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black" onclick="openZoom(this)">
-    <img src="images/sonrisawattspicture_120.jpg" 
-         alt="Sonrisa Watts" 
-         class="w-full h-auto object-contain rounded-xl">
-</div>
-    <!-- Card 3-->
-    <div class="mini-video-card flex-shrink-0 !flex-[0_0_180px] lg:!flex-[0_0_260px] h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black" onclick="openZoom(this)">
-    <img src="images/sonrisawattspicture_hair121.jpg" 
-         alt="Sonrisa Watts" 
-         class="w-full h-auto object-contain rounded-xl">
-        </div>
-    </div>
-</div>
-
-            <!-- Upcoming Collections Showcase (Separate Floating Right-Gliding Boxes) -->
-<section class="w-full max-w-5xl mx-auto my-14 px-2 reveal">
-    <style>
-        @keyframes floatDriftRight {
-            0%, 100% {
-                transform: translate3d(0px, 0px, 0);
-                border-color: rgba(255, 255, 255, 0.14);
-                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-            }
-            50% {
-                transform: translate3d(14px, -5px, 0);
-                border-color: rgba(255, 255, 255, 0.34);
-                box-shadow: -6px 14px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 255, 255, 0.08);
-            }
-        }
-
-        @keyframes floatDriftRightAlt {
-            0%, 100% {
-                transform: translate3d(2px, 3px, 0);
-                border-color: rgba(255, 255, 255, 0.12);
-            }
-            50% {
-                transform: translate3d(18px, -3px, 0);
-                border-color: rgba(255, 255, 255, 0.3);
-            }
-        }
-
-        .floating-section-card {
-            background: rgba(255, 255, 255, 0.025);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 22px;
-            padding: 18px;
-            transition: border-color 0.4s ease, background 0.4s ease;
-            overflow: hidden;
-        }
-
-        .floating-section-card:hover {
-            background: rgba(255, 255, 255, 0.045);
-            border-color: rgba(255, 255, 255, 0.22);
-        }
-
-        .floating-mini-box {
-            flex: 0 0 104px;
-            height: 112px;
-            border-radius: 15px;
-            border: 1px dashed rgba(255, 255, 255, 0.2);
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(12, 12, 12, 0.92) 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 10px;
-            animation: floatDriftRight 3.4s ease-in-out infinite;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
-        }
-
-        .floating-mini-box:nth-child(even) {
-            animation-name: floatDriftRightAlt;
-            animation-duration: 3.9s;
-        }
-
-        .floating-section-card:hover .floating-mini-box {
-            transform: translate3d(18px, -6px, 0);
-            border-color: rgba(255, 255, 255, 0.42);
-        }
-    </style>
-
-
-     <!-- Minimal Wave Glide Preview Section -->
-<section class="w-full max-w-6xl mx-auto my-20 px-4 reveal">
-    <style>
-        @keyframes waveGlideRight {
-            0%, 100% {
-                transform: translate3d(0px, 0px, 0);
-                border-color: rgba(255, 255, 255, 0.14);
-                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
-            }
-            45% {
-                transform: translate3d(18px, -7px, 0);
-                border-color: rgba(255, 255, 255, 0.38);
-                box-shadow: -8px 18px 32px rgba(0, 0, 0, 0.7), 0 0 22px rgba(255, 255, 255, 0.1);
-            }
-        }
-
-        .floating-section-card {
-            background: rgba(255, 255, 255, 0.025);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 28px;
-            padding: 26px;
-            transition: border-color 0.4s ease, background 0.4s ease;
-            overflow: hidden;
-        }
-
-        .floating-section-card:hover {
-            background: rgba(255, 255, 255, 0.045);
-            border-color: rgba(255, 255, 255, 0.24);
-        }
-
-        .floating-mini-box {
-            flex: 0 0 135px;
-            height: 155px;
-            border-radius: 18px;
-            border: 1px dashed rgba(255, 255, 255, 0.22);
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(12, 12, 12, 0.94) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 14px;
-            animation: waveGlideRight 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
-        }
-
-        @media (min-width: 1024px) {
-            .floating-mini-box {
-                flex: 0 0 155px;
-                height: 180px;
-            }
-        }
-
-        .floating-section-card:hover .floating-mini-box {
-            transform: translate3d(22px, -6px, 0);
-            border-color: rgba(255, 255, 255, 0.45);
-        }
-    </style>
-
-    <section class="w-full max-w-6xl mx-auto my-20 px-4 reveal">
-    <style>
-        @keyframes waveGlideRight {
-            0%, 100% {
-                transform: translate3d(0px, 0px, 0);
-                border-color: rgba(255, 255, 255, 0.14);
-                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
-            }
-            45% {
-                transform: translate3d(18px, -7px, 0);
-                border-color: rgba(255, 255, 255, 0.38);
-                box-shadow: -8px 18px 32px rgba(0, 0, 0, 0.7), 0 0 22px rgba(255, 255, 255, 0.1);
-            }
-        }
-
-        .floating-section-card {
-            background: rgba(255, 255, 255, 0.025);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 28px;
-            padding: 26px;
-            transition: border-color 0.4s ease, background 0.4s ease;
-            overflow: hidden;
-        }
-
-        .floating-section-card:hover {
-            background: rgba(255, 255, 255, 0.045);
-            border-color: rgba(255, 255, 255, 0.24);
-        }
-
-        .floating-mini-box {
-            flex: 0 0 135px;
-            height: 155px;
-            border-radius: 18px;
-            border: 1px dashed rgba(255, 255, 255, 0.22);
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(12, 12, 12, 0.94) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 14px;
-            animation: waveGlideRight 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
-        }
-
-        @media (min-width: 1024px) {
-            .floating-mini-box {
-                flex: 0 0 155px;
-                height: 180px;
-            }
-        }
-
-        .floating-section-card:hover .floating-mini-box {
-            transform: translate3d(22px, -6px, 0);
-            border-color: rgba(255, 255, 255, 0.45);
-        }
-    </style>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-        <div class="floating-section-card group">
-            <div class="mb-5">
-                <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Gallery at ___</h3>
-            </div>
-            <div class="flex items-center gap-4 pr-6 py-2">
-                <div class="floating-mini-box" style="animation-delay: 0s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                </div>
-                <div class="floating-mini-box" style="animation-delay: 0.2s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                </div>
-                <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+            <div class="video-feature-box reveal">
+                <div class="video-scroll-container flex gap-4 overflow-x-auto pb-4">
+                    <div class="mini-video-card flex-shrink-0 !flex-[0_0_160px] lg:!flex-[0_0_260px] !aspect-[3/4]" onclick="openZoom(this)">
+                        <img src="images/sonrisawattspicture_sonrisa.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl">
+                    </div>
+                    <div class="mini-video-card flex-shrink-0 !flex-[0_0_180px] lg:!flex-[0_0_260px] h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black" onclick="openZoom(this)">
+                        <img src="images/sonrisawattspicture_120.jpg" alt="Sonrisa Watts" class="w-full h-auto object-contain rounded-xl">
+                    </div>
+                    <div class="mini-video-card flex-shrink-0 !flex-[0_0_180px] lg:!flex-[0_0_260px] h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black" onclick="openZoom(this)">
+                        <img src="images/sonrisawattspicture_hair121.jpg" alt="Sonrisa Watts" class="w-full h-auto object-contain rounded-xl">
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="floating-section-card group">
-            <div class="mb-5">
-                <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Recent Pictures __</h3>
-            </div>
-            <div class="flex items-center gap-4 pr-6 py-2">
-                <div class="floating-mini-box" style="animation-delay: 0s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                </div>
-                <div class="floating-mini-box" style="animation-delay: 0.2s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                </div>
-                <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+            <div class="video-feature-box reveal">
+                <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">FAMILY</span>
+                <div class="scroll-wrapper relative">
+                    <button class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
+                    <button class="scroll-arrow arrow-right" onclick="scrollContainer(this, 200)">&#10095;</button>                 
+                    <div class="video-scroll-container flex gap-4 overflow-x-auto pb-4">
+                        <div class="mini-video-card flex-shrink-0 !flex-[0_0_160px] lg:!flex-[0_0_260px] !aspect-[3/4]" onclick="openZoom(this)">
+                            <img src="images/sonrisawatts_picture03.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <div class="mini-video-card flex-shrink-0 !flex-[0_0_160px] lg:!flex-[0_0_260px] !aspect-[3/4]" onclick="openZoom(this)"></div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="floating-section-card group">
-            <div class="mb-5">
-                <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Fashion loooks</h3>
-            </div>
-            <div class="flex items-center gap-4 pr-6 py-2">
-                <div class="floating-mini-box" style="animation-delay: 0s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                </div>
-                <div class="floating-mini-box" style="animation-delay: 0.2s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                </div>
-                <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+            <div class="video-feature-box reveal">
+                <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">Memories</span>
+                <div class="scroll-wrapper">
+                    <button class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
+                    <button class="scroll-arrow arrow-right" onclick="scrollContainer(this, 200)">&#10095;</button>
+                    <div class="video-scroll-container">
+                        <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_memories10.mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
+                        <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_vid14.mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
+                        <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_vid13.mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
+                        <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_memories.mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="floating-section-card group">
-            <div class="mb-5">
-                <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Just me having fun!</h3>
-            </div>
-            <div class="flex items-center gap-4 pr-6 py-2">
-                <div class="floating-mini-box" style="animation-delay: 0s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                </div>
-                <div class="floating-mini-box" style="animation-delay: 0.2s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                </div>
-                <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
-                    <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts4545.jpg" alt="Sonrisa Watts"></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts51.jpg" alt="Sonrisa Watts"></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts040_pic.jpg" alt="Sonrisa Watts"></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawattshair_20.jpg" alt="Sonrisa Watts"></div>
 
-  
- <div class="video-feature-box reveal">
-    <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">FAMILY</span>
-    <div class="scroll-wrapper relative">
-        <button class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
-        <button class="scroll-arrow arrow-right" onclick="scrollContainer(this, 200)">&#10095;</button>                 
-        
-        <!-- Restored the scroll container and applied larger custom sizing to the cards -->
-        <div class="video-scroll-container flex gap-4 overflow-x-auto pb-4">
-            <div class="mini-video-card flex-shrink-0 !flex-[0_0_160px] lg:!flex-[0_0_260px] !aspect-[3/4]" onclick="openZoom(this)">
-                <img src="images/sonrisawatts_picture03.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl">
-            </div>
-            <div class="mini-video-card flex-shrink-0 !flex-[0_0_160px] lg:!flex-[0_0_260px] !aspect-[3/4]" onclick="openZoom(this)">
-            </div>
-        </div>
-    </div>
-</div>
-
-            
-            
-          <div class="video-feature-box reveal">
-    <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">Memories</span>
-    <div class="scroll-wrapper">
-        <button class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
-        <button class="scroll-arrow arrow-right" onclick="scrollContainer(this, 200)">&#10095;</button>
-        <div class="video-scroll-container">
-            <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_memories10.mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
-            <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_vid14.mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
-             <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_vid13.mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
-            <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_memories.mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
-           
-        </div>
-    </div>
-</div>
-
-         
-         <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts4545.jpg" alt="Sonrisa Watts"></div>
-         <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts51.jpg" alt="Sonrisa Watts"></div>
-
-         <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts040_pic.jpg" alt="Sonrisa Watts"></div>
-        
-            
-
-              <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawattshair_20.jpg" alt="Sonrisa Watts"></div>
-            
-            
             <div class="video-feature-box reveal">
                 <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">March Snapshots & Throwbacks</span>
-                  <div class="scroll-wrapper">
+                <div class="scroll-wrapper">
                     <button class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
                     <button class="scroll-arrow arrow-right" onclick="scrollContainer(this, 200)">&#10095;</button>
                     <div class="video-scroll-container">
@@ -758,76 +487,57 @@
                     </div>
                 </div>
             </div>
-        
-            <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts_picture9.jpg" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
+
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture9.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)" style="transform: scale(1.15); z-index: 10; margin: 10px;">
                 <img src="images/sonrisawatts_picture18.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover">
             </div>
 
-           <div class="media-card reveal" onclick="openZoom(this)"><video src="images/risapalm2.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><video src="images/risapalm2.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
             <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisa-wattsupdated.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts1.jpg" alt="Sonrisa Watts"></div>
-             <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts_vid10.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
-            <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts94.jpg" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts_vid10.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts94.jpg" alt="Sonrisa Watts"></div>
 
-             <div class="video-feature-box reveal">
-    <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">FRIENDS</span>
-    <div class="scroll-wrapper relative">
-        <button class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
-        <button class="scroll-arrow arrow-right" onclick="scrollContainer(this, 200)">&#10095;</button>                  
-        
-        <div class="video-scroll-container flex gap-4 overflow-x-auto pb-4">
-            <!-- Card 1 -->
-            <div class="mini-video-card flex-shrink-0 !flex-[0_0_160px] lg:!flex-[0_0_260px] !aspect-[3/4]" onclick="openZoom(this)">
-                <img src="images/Sonrisawattspicture75.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl">
+            <div class="video-feature-box reveal">
+                <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">FRIENDS</span>
+                <div class="scroll-wrapper relative">
+                    <button class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
+                    <button class="scroll-arrow arrow-right" onclick="scrollContainer(this, 200)">&#10095;</button>                  
+                    <div class="video-scroll-container flex gap-4 overflow-x-auto pb-4">
+                        <div class="mini-video-card flex-shrink-0 !flex-[0_0_160px] lg:!flex-[0_0_260px] !aspect-[3/4]" onclick="openZoom(this)">
+                            <img src="images/Sonrisawattspicture75.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <div class="mini-video-card flex-shrink-0 !flex-[0_0_180px] lg:!flex-[0_0_260px] h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black" onclick="openZoom(this)">
+                            <img src="images/sonrisawatts_yenny.jpg" alt="Sonrisa Watts" class="w-full h-auto object-contain rounded-xl">
+                        </div>
+                    </div>
+                </div>
             </div>
-            <!-- Card 2 -->
-           <div class="mini-video-card flex-shrink-0 !flex-[0_0_180px] lg:!flex-[0_0_260px] h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black" onclick="openZoom(this)">
-    <img src="images/sonrisawatts_yenny.jpg" 
-         alt="Sonrisa Watts" 
-         class="w-full h-auto object-contain rounded-xl">
-</div>
-        </div>
-    </div>
-</div>
 
-           
             <div class="media-card reveal" onclick="openZoom(this)"><video src="images/VID_20260322_081947_139.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
 
-
-            
-       
-
-
-
-            
-             <div class="video-feature-box reveal">
+            <div class="video-feature-box reveal">
                 <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">Friends & Tingz</span>
                 <div class="scroll-wrapper">
                     <button class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
                     <button class="scroll-arrow arrow-right" onclick="scrollContainer(this, 200)">&#10095;</button>
                     <div class="video-scroll-container">
-                        <div class="mini-video-card" onclick="openZoom(this)"><img src="images/sonrisawatts_friends3.jpg" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
+                        <div class="mini-video-card" onclick="openZoom(this)"><img src="images/sonrisawatts_friends3.jpg" alt="Sonrisa Watts"></div>
                         <div class="mini-video-card" onclick="openZoom(this)"><img src="images/sonrisawatts_friends1.jpg" alt="Sonrisa Watts"></div>
-                        <div class="mini-video-card" onclick="openZoom(this)">><img src="images/sonrisawatts_friends2.jpg" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
+                        <div class="mini-video-card" onclick="openZoom(this)"><img src="images/sonrisawatts_friends2.jpg" alt="Sonrisa Watts"></div>
                     </div>
                 </div>
             </div>
+
             <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts_video02.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
             <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts_vid14.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
-             <div class="media-card reveal" onclick="openZoom(this)"><video src="images/risapalm3.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
-            <div class="media-card reveal" onclick="openZoom(this)"><video src="sonrisawattspicture_1.jpg" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
-
-           <div class="media-card reveal" onclick="openZoom(this)"><video src="images/Sonrisa120.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
-
-  
-            
+            <div class="media-card reveal" onclick="openZoom(this)"><video src="images/risapalm3.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawattspicture_1.jpg" alt="Sonrisa Watts"></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><video src="images/Sonrisa120.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts2310.jpeg" alt="Sonrisa Watts"></div>
-
-
-            
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonriswatts (3).jpg" alt="Sonrisa Watts"></div>
-            <div class="media-card reveal" onclick="openZoom(this)"><video src="sonrisawattspicture_11.jpg" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawattspicture_11.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture3.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts_vid1.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/2025-10-18_10-43-28.jpeg" alt="Sonrisa Watts"></div>
@@ -836,12 +546,12 @@
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/2025-10-18_10-52-00 (2).jpeg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/IMG-20251018-WA0041.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture09.jpg" alt="Sonrisa Watts"></div>
+
             <div class="media-card row-2 reveal" onclick="openZoom(this)">
                 <img src="images/sonrisawatts_picture40.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover">
-             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_pictures202.jpg" alt="Sonrisa Watts"></div>
-
             </div>
-            
+            <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_pictures202.jpg" alt="Sonrisa Watts"></div>
+
             <div class="video-feature-box reveal">
                 <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">Archive Clippings</span>
                 <div class="scroll-wrapper relative">
@@ -868,16 +578,12 @@
                     </div>
                 </div>
             </div>
-       
+
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts78.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/2025-10-18_01-50-51.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture18.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/2025-09-16_21-59-45.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/risawatts.jpg" alt="Sonrisa Watts"></div>
-           
-            
-            
-            
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts21.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts22.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts56.jpg" alt="Sonrisa Watts"></div>
@@ -889,7 +595,7 @@
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/2025-12-01-00-04-06-506.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/IMG_20260314_115826_533.jpg" alt="Sonrisa Watts"></div>
 
-              <div class="video-feature-box reveal">
+            <div class="video-feature-box reveal">
                 <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">Live Snapshots</span>
                 <div class="scroll-wrapper">
                     <button class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
@@ -897,13 +603,12 @@
                     <div class="video-scroll-container">
                         <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_Video30.mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
                         <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_video232.mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
-                        <div class="mini-video-card" onclick="openZoom(this)"><video src="sonrisawatts_Video5059 (1).mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
+                        <div class="mini-video-card" onclick="openZoom(this)"><video src="images/sonrisawatts_Video5059 (1).mp4" title="Sonrisa Watts" muted loop autoplay playsinline></video></div>
                     </div>
                 </div>
             </div>
 
             <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts_vid12.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
-
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/IMG-20251018-WA0042.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/2025-12-03-08-42-04-558.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts7 (1).jpg" alt="Sonrisa Watts"></div>
@@ -933,6 +638,78 @@
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts249.jpg" alt="Sonrisa Watts"></div>
         </div>
 
+        <section class="w-full max-w-6xl mx-auto my-20 px-4 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                <div class="floating-section-card group">
+                    <div class="mb-5">
+                        <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Gallery at ___</h3>
+                    </div>
+                    <div class="flex items-center gap-4 pr-6 py-2">
+                        <div class="floating-mini-box" style="animation-delay: 0s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                        <div class="floating-mini-box" style="animation-delay: 0.2s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                        <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-section-card group">
+                    <div class="mb-5">
+                        <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Recent Pictures __</h3>
+                    </div>
+                    <div class="flex items-center gap-4 pr-6 py-2">
+                        <div class="floating-mini-box" style="animation-delay: 0s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                        <div class="floating-mini-box" style="animation-delay: 0.2s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                        <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-section-card group">
+                    <div class="mb-5">
+                        <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Fashion loooks</h3>
+                    </div>
+                    <div class="flex items-center gap-4 pr-6 py-2">
+                        <div class="floating-mini-box" style="animation-delay: 0s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                        <div class="floating-mini-box" style="animation-delay: 0.2s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                        <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-section-card group">
+                    <div class="mb-5">
+                        <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Just me having fun!</h3>
+                    </div>
+                    <div class="flex items-center gap-4 pr-6 py-2">
+                        <div class="floating-mini-box" style="animation-delay: 0s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                        <div class="floating-mini-box" style="animation-delay: 0.2s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                        <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
+                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <nav class="mt-40 flex justify-center space-x-12 reveal">
             <a href="page3" class="nav-link"> Page 3 </a>
             <a href="page4.html" class="nav-link"> Page 4 </a>
@@ -945,29 +722,18 @@
     </div>
 
     <script>
-        window.onscroll = function() {
-            // Your scrolling script logic can continue cleanly from here...
-        };
-    </script>
-</body>
-</html>
-
-    <script>
-
-        // Global scroll function for arrows
-function scrollContainer(button, distance) {
-    // Finds the scroll container relative to the clicked arrow button
-    const wrapper = button.closest('.scroll-wrapper');
-    if (!wrapper) return;
-    
-    const container = wrapper.querySelector('.video-scroll-container');
-    if (container) {
-        container.scrollBy({
-            left: distance,
-            behavior: 'smooth'
-        });
-    }
-}
+        function scrollContainer(button, distance) {
+            const wrapper = button.closest('.scroll-wrapper');
+            if (!wrapper) return;
+            
+            const container = wrapper.querySelector('.video-scroll-container');
+            if (container) {
+                container.scrollBy({
+                    left: distance,
+                    behavior: 'smooth'
+                });
+            }
+        }
 
         window.onscroll = function() {
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
@@ -1005,3 +771,5 @@ function scrollContainer(button, distance) {
     </script>
 </body>
 </html>
+
+
