@@ -73,6 +73,7 @@
         }
 
         .span-2 { grid-column: span 2; }
+        .span-full { grid-column: 1 / -1; }
         .row-2 { grid-row: span 2; }
 
         .video-feature-box {
@@ -202,9 +203,16 @@
             backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 28px;
-            padding: 26px;
+            padding: 20px;
             transition: border-color 0.4s ease, background 0.4s ease;
             overflow: hidden;
+            min-width: 0;
+        }
+
+        @media (min-width: 768px) {
+            .floating-section-card {
+                padding: 26px;
+            }
         }
 
         .floating-section-card:hover {
@@ -213,8 +221,10 @@
         }
 
         .floating-mini-box {
-            flex: 0 0 135px;
-            height: 155px;
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: 155px;
+            height: 135px;
             border-radius: 18px;
             border: 1px dashed rgba(255, 255, 255, 0.22);
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(12, 12, 12, 0.94) 100%);
@@ -222,9 +232,17 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 14px;
+            padding: 10px;
             animation: waveGlideRight 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+        }
+
+        @media (min-width: 768px) {
+            .floating-mini-box {
+                flex: 0 0 135px;
+                height: 155px;
+                padding: 14px;
+            }
         }
 
         @media (min-width: 1024px) {
@@ -235,7 +253,7 @@
         }
 
         .floating-section-card:hover .floating-mini-box {
-            transform: translate3d(22px, -6px, 0);
+            transform: translate3d(14px, -6px, 0);
             border-color: rgba(255, 255, 255, 0.45);
         }
     </style>
@@ -295,7 +313,7 @@
     <main class="max-w-[1600px] mx-auto px-4 pb-40">
         <div class="archive-grid">
 
-            <div class="media-card col-span-2 reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
+            <div class="media-card span-2 reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
                 <div class="relative w-full aspect-square md:aspect-auto overflow-hidden rounded-xl border border-zinc-800 bg-black">
                     <img src="images/sonrisawatts_babypic.jpg" 
                          alt="Sonrisa Watts Baby Pics" 
@@ -310,7 +328,7 @@
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts52.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card span-2 reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture5.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts.jpg" alt="Sonrisa Watts"></div>
-            <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts.mp4" alt="Sonrisa Watts"></div>
+            <div class="media-card reveal" onclick="openZoom(this)"><video src="images/sonrisawatts.mp4" title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
 
             <div class="media-card reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
                 <div class="relative w-full overflow-hidden rounded-xl border border-zinc-800 bg-black flex items-center justify-center">
@@ -320,9 +338,9 @@
                 </div>
             </div>
         
-            <div class="media-card row-2 reveal" onclick="openZoom(this)"><img src=""images/sonrisawatts_picture6.jpg title="Sonrisa Watts" autoplay loop muted playsinline></video></div>
+            <div class="media-card row-2 reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture6.jpg" alt="Sonrisa Watts"></div>
 
-            <div class="media-card col-span-2 reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
+            <div class="media-card span-2 reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
                 <div class="relative w-full aspect-square md:aspect-auto overflow-hidden rounded-xl border border-zinc-800 bg-black">
                     <img src="images/sonrisawatts_pictures.jpg" 
                          alt="Sonrisa Watts Baby Pics" 
@@ -330,7 +348,7 @@
                 </div>
             </div>
 
-            <div class="media-card col-span-2 reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
+            <div class="media-card span-2 reveal group cursor-pointer" onclick="window.location.href='babypics.html'">
                 <div class="relative w-full h-auto overflow-hidden rounded-xl border border-zinc-800 bg-black">
                     <img src="images/sonrisawattsbabypicture_3.jpg" 
                          alt="Sonrisa Watts Baby Picture" 
@@ -396,32 +414,68 @@
                 </div>
             </div>
 
-            <section class="w-full max-w-6xl mx-auto my-20 px-4 reveal">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-                <div class="floating-section-card group">
-                    <div class="mb-5">
-                        <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Gallery at ___</h3>
+            <div class="span-full w-full max-w-6xl mx-auto my-8 md:my-14 px-2 md:px-4 reveal">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                    <div class="floating-section-card group">
+                        <div class="mb-5">
+                            <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Gallery at ___</h3>
+                        </div>
+                        <div class="flex items-center gap-3 md:gap-4 pr-2 md:pr-6 py-2">
+                            <div class="floating-mini-box" style="animation-delay: 0s;">
+                                <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                            </div>
+                            <div class="floating-mini-box" style="animation-delay: 0.2s;">
+                                <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                            </div>
+                            <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
+                                <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-4 pr-6 py-2">
-                        <div class="floating-mini-box" style="animation-delay: 0s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+
+                    <div class="floating-section-card group">
+                        <div class="mb-5">
+                            <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Fashion loooks</h3>
                         </div>
-                        <div class="floating-mini-box" style="animation-delay: 0.2s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                        <div class="flex items-center gap-3 md:gap-4 pr-2 md:pr-6 py-2">
+                            <div class="floating-mini-box" style="animation-delay: 0s;">
+                                <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                            </div>
+                            <div class="floating-mini-box" style="animation-delay: 0.2s;">
+                                <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                            </div>
+                            <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
+                                <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                            </div>
                         </div>
-                        <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                    </div>
+
+                    <div class="floating-section-card group md:col-span-2">
+                        <div class="mb-5">
+                            <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Just me having fun!</h3>
+                        </div>
+                        <div class="flex items-center gap-3 md:gap-4 pr-2 md:pr-6 py-2">
+                            <div class="floating-mini-box" style="animation-delay: 0s;">
+                                <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                            </div>
+                            <div class="floating-mini-box" style="animation-delay: 0.2s;">
+                                <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                            </div>
+                            <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
+                                <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-                
-            <div class="media-card col-span-2 reveal group cursor-pointer relative z-[5]" onclick="openZoom(this)">
-    <div class="relative w-full overflow-hidden rounded-xl border border-zinc-800 bg-black flex items-center justify-center">
-        <img src="https://sonrisawattsarchive.com/images/sonrisawatts_78.jpg" 
-             alt="Sonrisa Watts" 
-             class="!w-auto !h-auto !max-h-[340px] !object-contain opacity-100 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-    </div>
-</div>
+            </div>
+
+            <div class="media-card span-2 reveal group cursor-pointer relative z-[5]" onclick="openZoom(this)">
+                <div class="relative w-full overflow-hidden rounded-xl border border-zinc-800 bg-black flex items-center justify-center">
+                    <img src="https://sonrisawattsarchive.com/images/sonrisawatts_78.jpg" 
+                         alt="Sonrisa Watts" 
+                         class="!w-auto !h-auto !max-h-[340px] !object-contain opacity-100 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                </div>
+            </div>
 
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_picture16.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts_pictures202.jpg" alt="Sonrisa Watts"></div>
@@ -505,43 +559,6 @@
                 </div>
             </div>
 
-                 <div class="floating-section-card group">
-                    <div class="mb-5">
-                        <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Fashion loooks</h3>
-                    </div>
-                    <div class="flex items-center gap-4 pr-6 py-2">
-                        <div class="floating-mini-box" style="animation-delay: 0s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                        </div>
-                        <div class="floating-mini-box" style="animation-delay: 0.2s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                        </div>
-                        <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="floating-section-card group">
-                    <div class="mb-5">
-                        <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Just me having fun!</h3>
-                    </div>
-                    <div class="flex items-center gap-4 pr-6 py-2">
-                        <div class="floating-mini-box" style="animation-delay: 0s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                        </div>
-                        <div class="floating-mini-box" style="animation-delay: 0.2s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                        </div>
-                        <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-            
             <div class="media-card reveal" onclick="openZoom(this)" style="transform: scale(1.15); z-index: 10; margin: 10px;">
                 <img src="images/sonrisawatts_picture18.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover">
             </div>
@@ -689,28 +706,24 @@
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts093.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts232.jpg" alt="Sonrisa Watts"></div>
             <div class="media-card reveal" onclick="openZoom(this)"><img src="images/sonrisawatts249.jpg" alt="Sonrisa Watts"></div>
-        </div>
 
-        
-
-                <div class="floating-section-card group">
-                    <div class="mb-5">
-                        <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Recent Pictures __</h3>
+            <div class="span-full floating-section-card group my-6">
+                <div class="mb-5">
+                    <h3 class="text-sm md:text-base font-light tracking-[0.25em] uppercase text-white/95">Recent Pictures __</h3>
+                </div>
+                <div class="flex items-center gap-3 md:gap-4 pr-2 md:pr-6 py-2">
+                    <div class="floating-mini-box" style="animation-delay: 0s;">
+                        <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
                     </div>
-                    <div class="flex items-center gap-4 pr-6 py-2">
-                        <div class="floating-mini-box" style="animation-delay: 0s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                        </div>
-                        <div class="floating-mini-box" style="animation-delay: 0.2s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                        </div>
-                        <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
-                            <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
-                        </div>
+                    <div class="floating-mini-box" style="animation-delay: 0.2s;">
+                        <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
+                    </div>
+                    <div class="floating-mini-box hidden sm:flex" style="animation-delay: 0.4s;">
+                        <span class="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-white/80 font-light">Coming Soon</span>
                     </div>
                 </div>
-
-               
+            </div>
+        </div>
 
         <nav class="mt-40 flex justify-center space-x-12 reveal">
             <a href="page3" class="nav-link"> Page 3 </a>
@@ -773,5 +786,3 @@
     </script>
 </body>
 </html>
-
-
