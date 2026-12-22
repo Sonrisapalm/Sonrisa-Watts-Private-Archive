@@ -396,23 +396,34 @@
             </div>
 
             <div class="video-feature-box reveal">
-                <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500 mb-3 block">Natural Hair Care</span>
-                <div class="scroll-wrapper relative">
-                    <button class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
-                    <button class="scroll-arrow arrow-right" onclick="scrollContainer(this, 200)">&#10095;</button>
-                    <div class="video-scroll-container flex gap-4 overflow-x-auto pb-4" id="hairScroll">
-                        <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><video src="images/sonrisawatts11.mp4" muted loop autoplay playsinline class="w-full h-full object-cover rounded-xl"></video></div>
-                        <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/sonrisawatts_hair1919.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
-                        <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/hair1.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
-                        <div class="mini-video-card big-mini-card flex-shrink-0" onclick="openZoom(this)">
-                            <img src="images/Sonrisawatts_hair10.jpg" alt="Sonrisa Watts" class="w-full h-full object-contain rounded-xl">
-                        </div>                       
-                        <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/Sonrisawatts_02.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
-                        <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/sonrisawattshair.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
-                        <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/sonrisawatts_hair.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
-                    </div>
+    <div class="flex items-center justify-between mb-3">
+        <span class="text-[8px] uppercase tracking-[0.4em] text-zinc-500">Natural Hair Care</span>
+        <a href="sonrisawattshair.html" class="text-[8px] uppercase tracking-[0.25em] text-white/60 sm:hidden">Tap to view →</a>
+    </div>
+
+    <div class="scroll-wrapper relative">
+        <button type="button" class="scroll-arrow arrow-left" onclick="scrollContainer(this, -200)">&#10094;</button>
+        <button type="button" class="scroll-arrow arrow-right" onclick="scrollContainer(this, 200)">&#10095;</button>
+        <div class="video-scroll-container flex gap-4 overflow-x-auto pb-4" id="hairScroll">
+            <a href="sonrisawattshair.html" class="mini-video-card flex-shrink-0 group relative block no-underline overflow-hidden rounded-xl active:scale-[0.98] transition-transform duration-200">
+                <video src="images/sonrisawatts11.mp4" title="Sonrisa Watts" muted loop autoplay playsinline class="w-full h-full object-cover rounded-xl transition-transform duration-700 ease-out group-hover:scale-105"></video>
+                <div class="hidden sm:flex absolute inset-0 items-center justify-center p-2 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span class="px-3 py-1.5 rounded-full border border-white/25 bg-black/75 backdrop-blur-md text-[8px] tracking-[0.22em] uppercase text-white text-center leading-tight">
+                        Click here for more hair pictures →
+                    </span>
                 </div>
+            </a>
+            <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/sonrisawatts_hair1919.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
+            <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/hair1.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
+            <div class="mini-video-card big-mini-card flex-shrink-0" onclick="openZoom(this)">
+                <img src="images/Sonrisawatts_hair10.jpg" alt="Sonrisa Watts" class="w-full h-full object-contain rounded-xl">
             </div>
+            <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/Sonrisawatts_02.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
+            <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/sonrisawattshair.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
+            <div class="mini-video-card flex-shrink-0" onclick="openZoom(this)"><img src="images/sonrisawatts_hair.jpg" alt="Sonrisa Watts" class="w-full h-full object-cover rounded-xl"></div>
+        </div>
+    </div>
+</div>
 
             <a href="day-slug.html" class="media-card span-2 reveal group block cursor-pointer no-underline">
     <div class="relative w-full aspect-[4/5] sm:aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a]">
